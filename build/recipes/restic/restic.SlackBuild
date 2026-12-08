@@ -27,7 +27,7 @@ set -eu
 cd "$(dirname "$0")"
 CWD=$PWD
 PRGNAM=restic
-VERSION=0.19.0
+VERSION=0.20.0
 ARCH=${ARCH:-x86_64}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_NT73}
@@ -39,7 +39,7 @@ mkdir -p "$TMP" "$OUTPUT"
 rm -rf "$PKG" "$TMP/$PRGNAM-$VERSION"
 mkdir -p "$PKG/opt/nerdtools/bin" "$TMP/go-proxy"
 cd "$TMP"
-tar xf "$CWD/restic-0.19.0.tar.gz"
+tar xf "$CWD/restic-0.20.0.tar.gz"
 cd "$PRGNAM-$VERSION"
 while IFS=$'\t' read -r input destination; do
   install -D -m 0644 "$CWD/$input" "$TMP/go-proxy/$destination"
