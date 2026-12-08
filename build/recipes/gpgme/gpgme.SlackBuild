@@ -32,8 +32,8 @@ mkdir -p "${OUTPUT:-/out}"
 
 
 PKGNAM=gpgme
-VERSION=2.2.0
-BUILD=${BUILD:-2}
+VERSION=2.3.1
+BUILD=${BUILD:-1}
 TAG=${TAG:-""}
 
 # Automatically determine the architecture we're building on:
@@ -77,7 +77,7 @@ rm -rf $PKG
 mkdir -p $TMP $PKG
 cd $TMP
 rm -rf $PKGNAM-$VERSION
-tar xvf $CWD/$PKGNAM-$VERSION.tar.?z || exit 1
+tar xvf "$CWD/$PKGNAM-$VERSION.tar.bz2" || exit 1
 cd $PKGNAM-$VERSION || exit 1
 chown -R root:root .
 find . \

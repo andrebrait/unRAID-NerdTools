@@ -257,9 +257,9 @@
   },
   {
     "name": "gpgme",
-    "version": "2.2.0",
+    "version": "2.3.1",
     "recipe": "build/recipes/gpgme/gpgme.SlackBuild",
-    "recipe_sha256": "45f0330046abecac1fb65beb88e54ada1439a808ea6fe3a54267a5e57722e5f5",
+    "recipe_sha256": "b80e707e4610154ffe0e62dc712e693b7f5fc7219af55f6de8f0da3c4bb5e135",
     "provenance": {
       "kind": "source",
       "url": "https://git.slackware.nl/current/plain/source/n/gpgme/gpgme.SlackBuild?id=8dbbc18b2042228d0189b2ddf267c1028c860f61",
@@ -267,9 +267,9 @@
     },
     "inputs": [
       {
-        "url": "https://slackware.uk/slackware/slackware64-current/source/n/gpgme/gpgme-2.2.0.tar.lz",
-        "file": "gpgme-2.2.0.tar.lz",
-        "sha256": "d3ce99def89208ffc6fc7de294039b703eef82bf4bb224edab647338d76d372b"
+        "url": "https://gnupg.org/ftp/gcrypt/gpgme/gpgme-2.3.1.tar.bz2",
+        "file": "gpgme-2.3.1.tar.bz2",
+        "sha256": "2bf94e0e677e5a8fc31f79dd323f91c5416b36fb851058bc1e8bce39f2642434"
       }
     ],
     "dependencies": [
@@ -1160,9 +1160,9 @@
   },
   {
     "name": "libksba",
-    "version": "1.8.1",
+    "version": "1.9.2",
     "recipe": "build/recipes/libksba/libksba.SlackBuild",
-    "recipe_sha256": "9a76b04c36d3f543d70e9d887d5b8e218ddcc23d886cebf2fa64164099023789",
+    "recipe_sha256": "0dc7fb68df967740093493af741e1f5c0da5fd73b7f172a5d54301897d7718ca",
     "provenance": {
       "kind": "source",
       "url": "https://git.slackware.nl/current/plain/source/n/libksba/libksba.SlackBuild?id=8dbbc18b2042228d0189b2ddf267c1028c860f61",
@@ -1170,9 +1170,9 @@
     },
     "inputs": [
       {
-        "url": "https://slackware.uk/slackware/slackware64-current/source/n/libksba/libksba-1.8.1.tar.lz",
-        "file": "libksba-1.8.1.tar.lz",
-        "sha256": "3f1820de578c9f7d714436495429528c5c08fa994ce01db0abadc185d9248b99"
+        "url": "https://gnupg.org/ftp/gcrypt/libksba/libksba-1.9.2.tar.bz2",
+        "file": "libksba-1.9.2.tar.bz2",
+        "sha256": "c7e7cf0fa8c556bcd80758bf2dc842bc023fd07461ea684789029db4252c1122"
       }
     ],
     "dependencies": [],
