@@ -501,7 +501,7 @@
   },
   "libksba/libksba.SlackBuild": {
     "executable": true,
-    "sha256": "9a76b04c36d3f543d70e9d887d5b8e218ddcc23d886cebf2fa64164099023789",
+    "sha256": "fa53c9221f2e97021c9fe734bef58fd617ae50d40dfb048592f04b6b81c2deb7",
     "type": "file"
   },
   "libksba/slack-desc": {
