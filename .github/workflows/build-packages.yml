@@ -130,6 +130,7 @@ jobs:
       names: ${{ steps.packages.outputs.names }}
       plan: ${{ steps.packages.outputs.plan }}
       tag: ${{ steps.packages.outputs.tag }}
+      retained_source: ${{ steps.packages.outputs.retained_source }}
       builds: ${{ steps.packages.outputs.builds }}
       reuse: ${{ steps.packages.outputs.reuse }}
       candidate_mode: ${{ steps.packages.outputs.candidate_mode }}
@@ -155,7 +156,13 @@ jobs:
           CANDIDATE_MERGE_SHA: ${{ inputs.candidate_merge_sha }}
         run: |
           mkdir previous
-          tag=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq '[.[] | select(.draft | not) | select(any(.assets[]; .name == "build-keys.json"))][0].tag_name // empty')
+          release=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq '[.[] | select(.draft | not) | select(any(.assets[]; .name == "build-keys.json"))][0] // {}')
+          tag=$(jq -r '.tag_name // empty' <<<"$release")
+          retained_source=$(jq -c '[.assets[]?
+            | select(.name | test("^sources-[0-9]+\\.[0-9]+\\.tar\\.xz$"))
+            | select((.digest // "") | test("^sha256:[a-f0-9]{64}$"))
+            | {file: .name, url: .browser_download_url, sha256: (.digest | sub("^sha256:"; ""))}
+            ][0]' <<<"$release")
           if [[ -n "$tag" ]]; then
             gh release download "$tag" --dir previous --pattern build-keys.json --pattern 'catalog-*.json' --pattern 'provenance-*.json'
             # Identities of the previous release recomputed with this code, so changing how keys are
@@ -177,6 +184,7 @@ jobs:
           echo "names=$names" >> "$GITHUB_OUTPUT"
           {
             echo "tag=$tag"
+            echo "retained_source=$retained_source"
             echo "plan=$plan"
             echo "builds=$(jq -c .builds <<<"$plan")"
             echo "reuse=$(jq -c .reuse <<<"$plan")"
@@ -1468,6 +1476,7 @@ jobs:
           PUBLISH: ${{ inputs.publish }}
           NERDTOOLS_BUILDS: ${{ needs.candidate.outputs.builds }}
           NERDTOOLS_PREVIOUS_RELEASE: ${{ needs.package-list.outputs.tag }}
+          NERDTOOLS_RETAINED_SOURCE: ${{ needs.package-list.outputs.retained_source }}
           CANDIDATE_ACTIVE: ${{ needs.candidate.outputs.active }}
           CANDIDATE_IDENTITY: ${{ needs.candidate.outputs.candidate_identity }}
           PLAN: ${{ needs.package-list.outputs.plan }}
@@ -1484,7 +1493,7 @@ jobs:
           fi
           SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
           export SOURCE_DATE_EPOCH
-          sudo --preserve-env=GITHUB_REPOSITORY,GITHUB_SHA,RUNNER_TEMP,SOURCE_DATE_EPOCH,NERDTOOLS_BUILDS,NERDTOOLS_PREVIOUS_RELEASE python3 build/native.py build \
+          sudo --preserve-env=GITHUB_REPOSITORY,GITHUB_SHA,RUNNER_TEMP,SOURCE_DATE_EPOCH,NERDTOOLS_BUILDS,NERDTOOLS_PREVIOUS_RELEASE,NERDTOOLS_RETAINED_SOURCE python3 build/native.py build \
             --work /tmp \
             --baseline-root "$BASELINE_ROOT" --development-root "$DEVELOPMENT_ROOT" \
             --unraid-version "$TARGET_VERSION" --unraid-sha256 "$TARGET_SHA256" \

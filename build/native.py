@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+from urllib.error import HTTPError
 import zipfile
 sys.path.insert(0, str(Path(__file__).with_name("unraid-build-root")))
 from bootstrap import checked_path, clone_root, contained, digest, fetch, prepare_image, prepare_toolchain, run, validate_input, validate_target, validate_toolchain
@@ -600,27 +601,52 @@ def source_bundle(packages, cache, destination, work):
 
 def seed_sources(packages, bundle, cache):
     cache.mkdir(parents=True, exist_ok=True)
-    with tarfile.open(bundle) as tar:
-        members = {checked_path(member.name): member for member in tar.getmembers()}
-        for package in packages:
-            for item in package["inputs"]:
-                if not SHA256.fullmatch(item["sha256"]):
-                    raise ValueError("Invalid source SHA256 pin")
-                member = members.get(PurePosixPath("sources") / package["name"] / item["file"])
-                if member is None:
-                    continue
-                if not member.isfile():
-                    raise ValueError("Retained source input must be a regular file")
-                with tempfile.NamedTemporaryFile(dir=cache, delete=False) as stream:
-                    path = Path(stream.name)
-                    try:
-                        shutil.copyfileobj(tar.extractfile(member), stream)
-                        stream.flush()
-                        if digest(path) != item["sha256"]:
-                            raise ValueError(f"Retained source SHA256 mismatch: {item['file']}")
-                        path.replace(cache / item["sha256"])
-                    finally:
-                        path.unlink(missing_ok=True)
+    pins = {PurePosixPath("sources") / package["name"] / item["file"]: item
+            for package in packages for item in package["inputs"]}
+    if any(not SHA256.fullmatch(item["sha256"]) for item in pins.values()):
+        raise ValueError("Invalid source SHA256 pin")
+    # Read the compressed archive in order to avoid decompressing it again for each pin.
+    with tarfile.open(bundle, mode="r|*") as tar:
+        for member in tar:
+            item = pins.get(checked_path(member.name))
+            if item is None:
+                continue
+            if not member.isfile():
+                raise ValueError("Retained source input must be a regular file")
+            with tempfile.NamedTemporaryFile(dir=cache, delete=False) as stream:
+                path = Path(stream.name)
+                try:
+                    shutil.copyfileobj(tar.extractfile(member), stream)
+                    stream.flush()
+                    if digest(path) != item["sha256"]:
+                        raise ValueError(f"Retained source SHA256 mismatch: {item['file']}")
+                    path.replace(cache / item["sha256"])
+                finally:
+                    path.unlink(missing_ok=True)
+
+
+def fetch_catalog_sources(packages, cache, retained):
+    missing = []
+    for package in packages:
+        unavailable = []
+        for item in package["inputs"]:
+            try:
+                fetch(item, cache)
+            except HTTPError as error:
+                if not retained or error.code not in (404, 410):
+                    raise ValueError(f"{package['name']}: {item['url']}: {error}") from error
+                print(f"{package['name']}: recovering {item['file']} after HTTP {error.code}", flush=True)
+                unavailable.append(item)
+        if unavailable:
+            missing.append({"name": package["name"], "inputs": unavailable})
+    if not missing:
+        return
+    with tempfile.TemporaryDirectory(prefix="retained-sources-", dir=cache.parent) as temporary:
+        seed_sources(missing, fetch(retained, Path(temporary)), cache)
+    for package in missing:
+        for item in package["inputs"]:
+            if not (cache / item["sha256"]).is_file():
+                raise ValueError(f"{package['name']}: retained release lacks {item['file']}")
 
 
 def publication_blockers(packages):
@@ -1112,9 +1138,8 @@ def build(args):
         require_provided(baseline)
         if args.source_bundle:
             seed_sources(packages, args.source_bundle, cache)
-        for package in packages:
-            for item in package["inputs"]:
-                fetch(item, cache)
+        retained = json.loads(os.environ.get("NERDTOOLS_RETAINED_SOURCE") or "null")
+        fetch_catalog_sources(packages, cache, retained)
         built = {}
         records = []
         build_only = work / "build-only"
