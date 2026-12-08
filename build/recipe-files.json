@@ -298,7 +298,7 @@
   },
   "gpgme/gpgme.SlackBuild": {
     "executable": true,
-    "sha256": "45f0330046abecac1fb65beb88e54ada1439a808ea6fe3a54267a5e57722e5f5",
+    "sha256": "b80e707e4610154ffe0e62dc712e693b7f5fc7219af55f6de8f0da3c4bb5e135",
     "type": "file"
   },
   "gpgme/slack-desc": {
@@ -501,7 +501,7 @@
   },
   "libksba/libksba.SlackBuild": {
     "executable": true,
-    "sha256": "9a76b04c36d3f543d70e9d887d5b8e218ddcc23d886cebf2fa64164099023789",
+    "sha256": "0dc7fb68df967740093493af741e1f5c0da5fd73b7f172a5d54301897d7718ca",
     "type": "file"
   },
   "libksba/slack-desc": {

@@ -15,6 +15,7 @@ import unittest
 import zipfile
 from types import SimpleNamespace
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 spec = importlib.util.spec_from_file_location("native", Path(__file__).with_name("native.py"))
 native = importlib.util.module_from_spec(spec)
@@ -402,6 +403,90 @@ class NativeBuildTests(unittest.TestCase):
             pin["sha256"] = "f" * 64
             with self.assertRaisesRegex(ValueError, "SHA256"):
                 native.seed_sources([{"name": "example", "inputs": [pin]}], bundle, cache)
+
+    def test_catalog_sources_recover_only_missing_pins_from_retained_release(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bundle = root / "sources.tar.xz"
+            with tarfile.open(bundle, "w:xz") as tar:
+                for filename, payload in (("current.tar.gz", b"old bytes"), ("missing.tar.gz", b"retained")):
+                    member = tarfile.TarInfo(f"sources/example/{filename}")
+                    member.size = len(payload)
+                    tar.addfile(member, io.BytesIO(payload))
+            fresh = {"file": "current.tar.gz", "url": "https://example.com/current.tar.gz",
+                     "sha256": hashlib.sha256(b"current").hexdigest()}
+            missing = {"file": "missing.tar.gz", "url": "https://example.com/missing.tar.gz",
+                       "sha256": hashlib.sha256(b"retained").hexdigest()}
+            retained = {"file": bundle.name, "url": "https://example.com/sources.tar.xz",
+                        "sha256": native.digest(bundle)}
+            packages = [{"name": "example", "inputs": [fresh, missing]}]
+            cache = root / "cache"
+            cache.mkdir()
+
+            def fetch(pin, directory):
+                if pin == retained:
+                    return bundle
+                if pin == missing:
+                    raise HTTPError(pin["url"], 404, "Not Found", None, None)
+                path = directory / pin["sha256"]
+                path.write_bytes(b"current")
+                return path
+
+            with patch.object(native, "fetch", side_effect=fetch) as download:
+                native.fetch_catalog_sources(packages, cache, retained)
+            self.assertEqual(download.call_count, 3)
+            self.assertEqual((cache / fresh["sha256"]).read_bytes(), b"current")
+            self.assertEqual((cache / missing["sha256"]).read_bytes(), b"retained")
+
+    def test_catalog_sources_fail_when_retained_release_cannot_supply_pin(self):
+        package = {"name": "example", "inputs": [
+            {"file": "missing.tar.gz", "url": "https://example.com/missing.tar.gz",
+             "sha256": hashlib.sha256(b"required").hexdigest()},
+        ]}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bundle = root / "empty.tar.xz"
+            with tarfile.open(bundle, "w:xz"):
+                pass
+            retained = {"file": bundle.name, "url": "https://example.com/empty.tar.xz",
+                        "sha256": native.digest(bundle)}
+            gone = HTTPError(package["inputs"][0]["url"], 410, "Gone", None, None)
+            with patch.object(native, "fetch", side_effect=[gone, bundle]):
+                with self.assertRaisesRegex(ValueError, "example.*missing.tar.gz"):
+                    native.fetch_catalog_sources([package], root / "cache", retained)
+
+    def test_catalog_sources_skip_recovery_when_another_url_supplies_the_pin(self):
+        digest = hashlib.sha256(b"same bytes").hexdigest()
+        missing = {"file": "example.tar.gz", "url": "https://example.com/retired.tar.gz", "sha256": digest}
+        mirror = {**missing, "url": "https://example.org/example.tar.gz"}
+        retained = {"file": "sources.tar.xz", "url": "https://example.com/sources.tar.xz",
+                    "sha256": "b" * 64}
+        packages = [{"name": "example", "inputs": [missing]}, {"name": "other", "inputs": [mirror]}]
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+
+            def fetch(pin, directory):
+                if pin == missing:
+                    raise HTTPError(pin["url"], 404, "Not Found", None, None)
+                self.assertEqual(pin, mirror)
+                path = directory / digest
+                path.write_bytes(b"same bytes")
+                return path
+
+            with patch.object(native, "fetch", side_effect=fetch) as download:
+                native.fetch_catalog_sources(packages, cache, retained)
+            self.assertEqual(download.call_count, 2)
+
+    def test_catalog_sources_do_not_fall_back_on_other_http_errors(self):
+        item = {"file": "blocked.tar.gz", "url": "https://example.com/blocked.tar.gz",
+                "sha256": "a" * 64}
+        retained = {"file": "sources.tar.xz", "url": "https://example.com/sources.tar.xz",
+                    "sha256": "b" * 64}
+        denied = HTTPError(item["url"], 403, "Forbidden", None, None)
+        with patch.object(native, "fetch", side_effect=denied) as download:
+            with self.assertRaisesRegex(ValueError, "example.*403"):
+                native.fetch_catalog_sources([{"name": "example", "inputs": [item]}], Path("unused"), retained)
+        download.assert_called_once()
 
     def test_manifest_commands_are_derived_from_qualified_archive_launchers(self):
         with tempfile.TemporaryDirectory() as tmp:
