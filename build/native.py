@@ -635,10 +635,14 @@ def fetch_catalog_sources(packages, cache, retained):
             except HTTPError as error:
                 if not retained or error.code not in (404, 410):
                     raise ValueError(f"{package['name']}: {item['url']}: {error}") from error
-                print(f"{package['name']}: recovering {item['file']} after HTTP {error.code}", flush=True)
+                print(f"{package['name']}: {item['file']} returned HTTP {error.code}", flush=True)
                 unavailable.append(item)
         if unavailable:
             missing.append({"name": package["name"], "inputs": unavailable})
+    for package in missing:
+        package["inputs"] = [item for item in package["inputs"]
+                             if not (cache / item["sha256"]).is_file()]
+    missing = [package for package in missing if package["inputs"]]
     if not missing:
         return
     with tempfile.TemporaryDirectory(prefix="retained-sources-", dir=cache.parent) as temporary:

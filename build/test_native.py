@@ -455,6 +455,28 @@ class NativeBuildTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "example.*missing.tar.gz"):
                     native.fetch_catalog_sources([package], root / "cache", retained)
 
+    def test_catalog_sources_skip_recovery_when_another_url_supplies_the_pin(self):
+        digest = hashlib.sha256(b"same bytes").hexdigest()
+        missing = {"file": "example.tar.gz", "url": "https://example.com/retired.tar.gz", "sha256": digest}
+        mirror = {**missing, "url": "https://example.org/example.tar.gz"}
+        retained = {"file": "sources.tar.xz", "url": "https://example.com/sources.tar.xz",
+                    "sha256": "b" * 64}
+        packages = [{"name": "example", "inputs": [missing]}, {"name": "other", "inputs": [mirror]}]
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+
+            def fetch(pin, directory):
+                if pin == missing:
+                    raise HTTPError(pin["url"], 404, "Not Found", None, None)
+                self.assertEqual(pin, mirror)
+                path = directory / digest
+                path.write_bytes(b"same bytes")
+                return path
+
+            with patch.object(native, "fetch", side_effect=fetch) as download:
+                native.fetch_catalog_sources(packages, cache, retained)
+            self.assertEqual(download.call_count, 2)
+
     def test_catalog_sources_do_not_fall_back_on_other_http_errors(self):
         item = {"file": "blocked.tar.gz", "url": "https://example.com/blocked.tar.gz",
                 "sha256": "a" * 64}
