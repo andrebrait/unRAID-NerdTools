@@ -574,9 +574,9 @@
   },
   {
     "name": "nodejs",
-    "version": "24.22.3",
+    "version": "24.23.0",
     "recipe": "build/recipes/nodejs/nodejs.SlackBuild",
-    "recipe_sha256": "57c39e78de83a728789ef226634dcbababec6519948a16a3badc8ea1e70055f1",
+    "recipe_sha256": "c3def3b5de6fd57032ede4079422f6e4d02b8f2ba6d1aa8545eb3fcde288a169",
     "provenance": {
       "kind": "source",
       "url": "https://git.slackware.nl/current/plain/source/l/nodejs/nodejs.SlackBuild?id=8dbbc18b2042228d0189b2ddf267c1028c860f61",
@@ -584,9 +584,9 @@
     },
     "inputs": [
       {
-        "url": "https://nodejs.org/dist/v24.22.3/node-v24.22.3.tar.xz",
-        "file": "node-v24.22.3.tar.xz",
-        "sha256": "48ca3aa8a9b02133356922ef4fc80200e00598c80a4ef446f7c39a459222593d"
+        "url": "https://nodejs.org/dist/v24.23.0/node-v24.23.0.tar.xz",
+        "file": "node-v24.23.0.tar.xz",
+        "sha256": "762120ef4b869f99a4225f6b5c469a6f62e103569b4888ae0f56da82e14b404e"
       }
     ],
     "dependencies": [],
@@ -825,9 +825,9 @@
   },
   {
     "name": "ruby",
-    "version": "4.0.9",
+    "version": "4.0.10",
     "recipe": "build/recipes/ruby/ruby.SlackBuild",
-    "recipe_sha256": "eaab2b785d95cc82d139d28862760bd8f91a65cd0f84204786b373cdba6e1754",
+    "recipe_sha256": "aa9231706297ef4729f71d490ae65e2e2bf1a459e9322337357b05aeb06ef656",
     "provenance": {
       "kind": "source",
       "url": "https://git.slackware.nl/current/plain/source/d/ruby/ruby.SlackBuild?id=8dbbc18b2042228d0189b2ddf267c1028c860f61",
@@ -835,9 +835,9 @@
     },
     "inputs": [
       {
-        "url": "https://slackware.uk/slackware/slackware64-current/source/d/ruby/ruby-4.0.9.tar.lz",
-        "file": "ruby-4.0.9.tar.lz",
-        "sha256": "af0287c6e754ff9d15c4200a715e733653d76d178827a296448b23656f7b5afb"
+        "url": "https://slackware.uk/slackware/slackware64-current/source/d/ruby/ruby-4.0.10.tar.lz",
+        "file": "ruby-4.0.10.tar.lz",
+        "sha256": "6f5b6e328b9ade0a0d0b222257d5eab666c669d818e62050166b8e01ddb6d984"
       }
     ],
     "dependencies": [
@@ -857,9 +857,9 @@
   },
   {
     "name": "screen",
-    "version": "5.0.2",
+    "version": "5.0.3",
     "recipe": "build/recipes/screen/screen.SlackBuild",
-    "recipe_sha256": "62f93cc38586afe6f2761c02bb5c2d90fe575f60486c08e5930007ffa887f498",
+    "recipe_sha256": "c728b55a23e92b5bee438b311b70b543b74e641b9d4f7ca3b26dbb5c85526eb8",
     "provenance": {
       "kind": "source",
       "url": "https://git.slackware.nl/current/plain/source/ap/screen/screen.SlackBuild?id=8dbbc18b2042228d0189b2ddf267c1028c860f61",
@@ -867,9 +867,9 @@
     },
     "inputs": [
       {
-        "url": "https://slackware.uk/slackware/slackware64-current/source/ap/screen/screen-5.0.2.tar.lz",
-        "file": "screen-5.0.2.tar.lz",
-        "sha256": "750e3d9d9b7b3a9bf354459419dde5333f60888dcca51ec766b478cc108977a2"
+        "url": "https://slackware.uk/slackware/slackware64-current/source/ap/screen/screen-5.0.3.tar.lz",
+        "file": "screen-5.0.3.tar.lz",
+        "sha256": "bf63ac60dc0b7c7ca642fbce6ad2abc0e347b7e8e31758a7bedd0ed8ad99007c"
       }
     ],
     "dependencies": [],
@@ -1067,9 +1067,9 @@
   },
   {
     "name": "vim",
-    "version": "9.2.1342",
+    "version": "9.2.1470",
     "recipe": "build/recipes/vim/vim.SlackBuild",
-    "recipe_sha256": "96634d20ab39e18c90c080d6a6197e45649024b324d5d4cd705640905842d072",
+    "recipe_sha256": "5322e30df62056e0c4114c4e8c1bd3f764ebf206569b0bb3c25326ffe0ed9ca2",
     "provenance": {
       "kind": "source",
       "url": "https://git.slackware.nl/current/plain/source/ap/vim/vim.SlackBuild?id=8dbbc18b2042228d0189b2ddf267c1028c860f61",
@@ -1077,9 +1077,9 @@
     },
     "inputs": [
       {
-        "url": "https://github.com/vim/vim/archive/refs/tags/v9.2.1342.tar.gz",
-        "file": "vim-9.2.1342.tar.gz",
-        "sha256": "321d6b7832b9c6def7fb7f533d28266a4a4f80e46506cedeea177e26096b2957"
+        "url": "https://github.com/vim/vim/archive/refs/tags/v9.2.1470.tar.gz",
+        "file": "vim-9.2.1470.tar.gz",
+        "sha256": "6495131009b3a8dc67f96850b8604b5f98037a5d5c2913632f600e75c13d3f5e"
       }
     ],
     "dependencies": [
@@ -1285,9 +1285,9 @@
   },
   {
     "name": "libyaml",
-    "version": "0.2.5",
+    "version": "0.2.7",
     "recipe": "build/recipes/libyaml/libyaml.SlackBuild",
-    "recipe_sha256": "761cdc45530e36df4fbc53f0432a1277c36bd191bf2c73e8e6955c9192f18ade",
+    "recipe_sha256": "26a690b24b3d4d6dc0cf19fcdab47895513d104c3aa776616d3c4429377f9912",
     "provenance": {
       "kind": "source",
       "url": "https://git.slackware.nl/current/plain/source/l/libyaml/libyaml.SlackBuild?id=8dbbc18b2042228d0189b2ddf267c1028c860f61",
@@ -1295,9 +1295,9 @@
     },
     "inputs": [
       {
-        "url": "https://slackware.uk/slackware/slackware64-current/source/l/libyaml/libyaml-0.2.5.tar.lz",
-        "file": "libyaml-0.2.5.tar.lz",
-        "sha256": "6a01301259c74a2abcf1b71fac0db128f2bb2422631539285647da95bf1c930c"
+        "url": "https://slackware.uk/slackware/slackware64-current/source/l/libyaml/libyaml-0.2.7.tar.lz",
+        "file": "libyaml-0.2.7.tar.lz",
+        "sha256": "6539b8aaa920dc196e391654dc0fcb753753183595b4f7247f65ba3b8dd8a431"
       }
     ],
     "dependencies": [],

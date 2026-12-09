@@ -32,7 +32,7 @@ mkdir -p "${OUTPUT:-/out}"
 
 PKGNAM=ruby
 
-VERSION=4.0.9
+VERSION=4.0.10
 
 BUILD=${BUILD:-1}
 

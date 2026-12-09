@@ -31,7 +31,7 @@ mkdir -p "${OUTPUT:-/out}"
 
 PKGNAM=libyaml
 SRCNAM=libyaml
-VERSION=0.2.5
+VERSION=0.2.7
 BUILD=${BUILD:-4}
 
 # Automatically determine the architecture we're building on:

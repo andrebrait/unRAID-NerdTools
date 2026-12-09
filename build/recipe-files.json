@@ -592,7 +592,7 @@
   },
   "libyaml/libyaml.SlackBuild": {
     "executable": true,
-    "sha256": "761cdc45530e36df4fbc53f0432a1277c36bd191bf2c73e8e6955c9192f18ade",
+    "sha256": "26a690b24b3d4d6dc0cf19fcdab47895513d104c3aa776616d3c4429377f9912",
     "type": "file"
   },
   "libyaml/slack-desc": {
@@ -796,7 +796,7 @@
   },
   "nodejs/nodejs.SlackBuild": {
     "executable": true,
-    "sha256": "57c39e78de83a728789ef226634dcbababec6519948a16a3badc8ea1e70055f1",
+    "sha256": "c3def3b5de6fd57032ede4079422f6e4d02b8f2ba6d1aa8545eb3fcde288a169",
     "type": "file"
   },
   "nodejs/slack-desc": {
@@ -1178,12 +1178,12 @@
   },
   "restic/go-modules.tsv": {
     "executable": false,
-    "sha256": "6aecab52a284617da24dad7e66d456a39f95f0132e97d274357a93e69383c7f2",
+    "sha256": "4c5bf296c8a123c2c17a73abd3e1c91cb926853e1f381acf0a77aa41c73e8e79",
     "type": "file"
   },
   "restic/restic.SlackBuild": {
     "executable": true,
-    "sha256": "f527ebd6ca9587a0deabcb205ab302261edf2731db06512e0e3ef5d321ed6d5b",
+    "sha256": "ac826c092b3f9ccb1a24c110077a6ad9f9eeb7cdd414aa68fbd827e1ee228b5e",
     "type": "file"
   },
   "restic/slack-desc": {
@@ -1247,7 +1247,7 @@
   },
   "ruby/ruby.SlackBuild": {
     "executable": true,
-    "sha256": "eaab2b785d95cc82d139d28862760bd8f91a65cd0f84204786b373cdba6e1754",
+    "sha256": "aa9231706297ef4729f71d490ae65e2e2bf1a459e9322337357b05aeb06ef656",
     "type": "file"
   },
   "ruby/slack-desc": {
@@ -1265,7 +1265,7 @@
   },
   "screen/screen.SlackBuild": {
     "executable": true,
-    "sha256": "62f93cc38586afe6f2761c02bb5c2d90fe575f60486c08e5930007ffa887f498",
+    "sha256": "c728b55a23e92b5bee438b311b70b543b74e641b9d4f7ca3b26dbb5c85526eb8",
     "type": "file"
   },
   "screen/screen.pam": {
@@ -1464,7 +1464,7 @@
   },
   "vim/vim.SlackBuild": {
     "executable": true,
-    "sha256": "96634d20ab39e18c90c080d6a6197e45649024b324d5d4cd705640905842d072",
+    "sha256": "5322e30df62056e0c4114c4e8c1bd3f764ebf206569b0bb3c25326ffe0ed9ca2",
     "type": "file"
   },
   "vim/vim.vimrc.diff": {
